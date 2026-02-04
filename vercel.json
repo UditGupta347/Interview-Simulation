@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/groq/:path*",
+      "destination": "https://api.groq.com/openai/v1/:path*"
+    },
+    {
+      "source": "/api/xai/:path*",
+      "destination": "https://api.x.ai/v1/:path*"
+    }
+  ]
+}
