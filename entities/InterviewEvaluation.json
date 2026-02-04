@@ -1,0 +1,133 @@
+    {
+  "name": "InterviewEvaluation",
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "Reference to InterviewSession"
+    },
+    "overall_verdict": {
+      "type": "string",
+      "enum": [
+        "strong_hire",
+        "hire",
+        "borderline",
+        "no_hire"
+      ],
+      "description": "Final hiring recommendation"
+    },
+    "overall_score": {
+      "type": "number",
+      "description": "0-100 overall score"
+    },
+    "technical_knowledge": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": "number"
+        },
+        "feedback": {
+          "type": "string"
+        }
+      }
+    },
+    "problem_solving": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": "number"
+        },
+        "feedback": {
+          "type": "string"
+        }
+      }
+    },
+    "communication": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": "number"
+        },
+        "feedback": {
+          "type": "string"
+        }
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": "number"
+        },
+        "feedback": {
+          "type": "string"
+        }
+      }
+    },
+    "interview_readiness": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": "number"
+        },
+        "feedback": {
+          "type": "string"
+        }
+      }
+    },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "weaknesses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mistakes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "improvements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "detailed_analysis": {
+      "type": "string",
+      "description": "Comprehensive written feedback"
+    },
+    "question_by_question": {
+      "type": "array",
+      "description": "Analysis of each Q&A",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "answer_quality": {
+            "type": "string"
+          },
+          "score": {
+            "type": "number"
+          },
+          "feedback": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "session_id",
+    "overall_verdict",
+    "overall_score"
+  ]
+}

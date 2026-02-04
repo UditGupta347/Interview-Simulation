@@ -1,0 +1,129 @@
+{
+  "name": "InterviewSession",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "enum": [
+        "software_engineer",
+        "frontend",
+        "backend",
+        "fullstack",
+        "data_ml"
+      ],
+      "description": "Target job role"
+    },
+    "experience_level": {
+      "type": "string",
+      "enum": [
+        "fresher",
+        "1_3_years",
+        "3_5_years",
+        "5_plus_years"
+      ],
+      "description": "Candidate experience level"
+    },
+    "interview_type": {
+      "type": "string",
+      "enum": [
+        "hr",
+        "technical",
+        "dsa",
+        "system_design",
+        "behavioral",
+        "mixed"
+      ],
+      "description": "Type of interview"
+    },
+    "interview_mode": {
+      "type": "string",
+      "enum": [
+        "chat",
+        "voice"
+      ],
+      "default": "chat",
+      "description": "Chat (text) or Voice (speaking) mode"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "in_progress",
+        "completed",
+        "abandoned"
+      ],
+      "default": "in_progress"
+    },
+    "messages": {
+      "type": "array",
+      "description": "Interview conversation history",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "current_phase": {
+      "type": "string",
+      "enum": [
+        "introduction",
+        "core_questions",
+        "follow_up",
+        "behavioral",
+        "closing"
+      ],
+      "default": "introduction"
+    },
+    "question_count": {
+      "type": "number",
+      "default": 0
+    },
+    "difficulty_level": {
+      "type": "number",
+      "default": 5,
+      "description": "1-10 scale, adjusts based on performance"
+    },
+    "performance_signals": {
+      "type": "array",
+      "description": "Tracked performance indicators",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question_index": {
+            "type": "number"
+          },
+          "signal": {
+            "type": "string"
+          },
+          "score": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "duration_seconds": {
+      "type": "number",
+      "default": 0
+    },
+    "resume_context": {
+      "type": "string",
+      "description": "Optional resume or background info"
+    },
+    "candidate_name": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "role",
+    "experience_level",
+    "interview_type"
+  ]
+}
